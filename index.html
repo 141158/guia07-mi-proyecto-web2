@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Contactos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Agenda de Contactos</h1>
+        <form id="contact-form">
+            <input type="text" id="name" placeholder="Nombre" required>
+            <input type="tel" id="phone" placeholder="Teléfono" required>
+            <input type="email" id="email" placeholder="Correo electrónico" required>
+            <button type="submit">Agregar Contacto</button>
+        </form>
+        <div id="contacts-list"></div>
+        <div id="contact-view" style="display: none;">
+            <h2>Detalles del Contacto</h2>
+            <p id="view-name"></p>
+            <p id="view-phone"></p>
+            <p id="view-email"></p>
+            <button onclick="closeView()">Cerrar</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
