@@ -8,12 +8,18 @@ const contactsList = document.getElementById('contacts-list');
 // Function to render contacts
 function renderContacts() {
     contactsList.innerHTML = '';
+    if (contacts.length === 0) {
+        contactsList.innerHTML = '<p>No hay contactos registrados.</p>';
+        return;
+    }
     contacts.forEach((contact, index) => {
         const contactDiv = document.createElement('div');
         contactDiv.className = 'contact';
         contactDiv.innerHTML = `
             <div class="contact-info">
-                <strong>${contact.name}</strong>
+                <strong>${contact.name}</strong><br>
+                <span>${contact.phone}</span><br>
+                <span>${contact.email}</span>
             </div>
             <div class="contact-actions">
                 <button class="btn-view" onclick="viewContact(${index})">Ver</button>
