@@ -51,7 +51,15 @@ function deleteContact(index) {
 // Function to view contact
 function viewContact(index) {
     const contact = contacts[index];
-    alert(`Nombre: ${contact.name}\nTeléfono: ${contact.phone}\nEmail: ${contact.email}`);
+    document.getElementById('view-name').textContent = `Nombre: ${contact.name}`;
+    document.getElementById('view-phone').textContent = `Teléfono: ${contact.phone}`;
+    document.getElementById('view-email').textContent = `Email: ${contact.email}`;
+    document.getElementById('contact-view').style.display = 'block';
+}
+
+// Function to close view
+function closeView() {
+    document.getElementById('contact-view').style.display = 'none';
 }
 
 // Event listener for form submit
