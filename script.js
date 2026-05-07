@@ -40,9 +40,12 @@ function addContact(name, phone, email) {
 
 // Function to delete contact
 function deleteContact(index) {
-    contacts.splice(index, 1);
-    localStorage.setItem('contacts', JSON.stringify(contacts));
-    renderContacts();
+    if (confirm(`¿Estás seguro de que quieres eliminar el contacto "${contacts[index].name}"?`)) {
+        contacts.splice(index, 1);
+        localStorage.setItem('contacts', JSON.stringify(contacts));
+        renderContacts();
+        alert('Contacto eliminado.');
+    }
 }
 
 // Function to view contact
